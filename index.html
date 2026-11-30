@@ -76,7 +76,7 @@ details ol{margin:6px 0 0;padding-inline-start:20px;color:#333}
 #viewer.full #endbar.on{display:flex}
 #closeX{display:none;position:absolute;top:12px;right:12px;z-index:72}
 #viewer.full #closeX.on{display:block}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.viewcol{position:static;grid-column:1;grid-row:2}.formcol{grid-row:3}#phone{max-width:300px}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.viewcol{position:static;grid-column:1;grid-row:2}.formcol{grid-row:3}#phone{max-width:230px}.ctl,.recbar{max-width:300px}.viewcol .credit{display:none}}
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.chips button,.btn{transition:none}}
 
@@ -109,6 +109,39 @@ footer{text-align:center;padding:30px 16px 50px;color:var(--soft);font-size:14px
 footer a{color:var(--ink);font-weight:700}
 #maker .wrap{padding-top:20px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{text-align:center}.hero p{margin-inline:auto}.hero .acts{justify-content:center}.steps{grid-template-columns:minmax(0,1fr)}}
+.wiz{padding:22px}
+.prog{margin-bottom:12px}.progTop{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:8px}.progTop #stepName{color:var(--ink);font-weight:700}
+.bar{height:6px;border-radius:3px;background:#efeff1;overflow:hidden}.bar i{display:block;height:100%;width:25%;background:var(--acc);border-radius:3px;transition:width .35s}
+.dots{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto}
+.dots button{flex:1;font:inherit;font-size:13px;min-height:40px;border-radius:12px;border:0;background:#f4f4f6;color:var(--soft);cursor:pointer;white-space:nowrap}
+.dots button[aria-current=step]{background:var(--ink);color:#fff}.dots button.done{color:var(--ink)}
+.wstep h2{font-size:24px;margin:0 0 4px}.wstep .sub{margin:0 0 16px;color:var(--soft);font-size:15px}
+.tip{background:#fff6ee;border-radius:12px;padding:10px 12px;margin:12px 0 16px;color:#6b4a2b}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sugg button{font:inherit;font-size:13px;min-height:34px;padding:0 12px;border-radius:17px;border:1px dashed rgba(0,0,0,.2);background:#fff;cursor:pointer;color:#333;direction:ltr}
+.sugg button:hover{border-color:var(--acc);color:var(--acc)}
+.sugg button.used{opacity:.35;pointer-events:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:#f7f7f8;direction:ltr;min-height:52px;align-items:center}
+.tags .tg{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 12px;border-radius:17px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:14px;font-weight:600}
+.tags .tg button{width:24px;height:24px;border-radius:50%;border:0;background:#eee;cursor:pointer;font-size:13px;line-height:1}
+.tags input{flex:1;min-width:120px;border:0!important;background:transparent!important;padding:6px!important}
+.tags input:focus-visible{outline:none}
+.tags:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.more{margin-top:8px;border-top:1px solid var(--ln);padding-top:6px}
+.more summary{color:var(--soft);font-weight:600}
+.stepper{display:flex;align-items:center;gap:8px}.stepper input{width:90px!important;text-align:center!important}
+.stepper button{width:48px;height:48px;border-radius:14px;border:1px solid var(--ln);background:#fff;font-size:22px;cursor:pointer}
+.tog.small{font-size:14px;min-height:36px}
+.recbox{margin-top:18px;background:#f7f7f8;border-radius:18px;padding:16px}
+.recbox ol{margin:0 0 14px;padding-inline-start:20px;line-height:1.9}
+.btn.big{width:100%;min-height:56px;font-size:18px}
+.wnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.wnav .btn{min-width:120px}
+.resetL{text-align:center;margin:4px 0 0}.linkb{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px}
+.demoTag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:5;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:6px 14px;border-radius:16px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+#viewer{position:relative}
+#viewer.full .demoTag{display:none}
+
 /* ===== video engine ===== */
 
 #stage *{margin:0;padding:0;box-sizing:border-box}
@@ -162,12 +195,12 @@ footer a{color:var(--ink);font-weight:700}
   <div class="step"><b>٢</b><h3>ارفع صورتك</h3><p>صورة مفرّغة بتطلع سيلويت وبعدين بتتكشف. واختار لون البراند بتاعك.</p></div>
   <div class="step"><b>٣</b><h3>سجّل الشاشة</h3><p>اضغط «سجّل»، والفيديو يشتغل ملو الشاشة 28 ثانية. ارفعه وضيف المزيكا.</p></div>
 </section>
-<div class="secT"><h2>اعمل فيديوك</h2><p>المعاينة بتتحدث مع كل حرف بتكتبه.</p></div>
+<div class="secT"><h2>اعمل فيديوك في 4 خطوات</h2><p>المعاينة بتتغير مع كل حرف بتكتبه.</p></div>
 <div id="maker">
 <div class="wrap">
 
 <section class="viewcol" aria-label="معاينة الفيديو">
- <div id="viewer">
+ <div id="viewer"><div class="demoTag" id="demoTag">👀 ده مثال، ابدأ اكتب اسمك</div>
   <div id="phone"><div id="stage">
 <svg width="0" height="0" style="position:absolute">
  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>
@@ -430,80 +463,91 @@ footer a{color:var(--ink);font-weight:700}
 </section>
 
 <main class="formcol">
- <div class="card">
-  <h2>صورتك</h2>
-  <div class="photo">
-   <img id="thumb" src="demo.png" alt="">
-   <div style="display:grid;gap:8px">
-    <span class="btn ghost filebtn">ارفع صورتك<input type="file" id="file" accept="image/*"></span>
-    <span class="hint">أحسن نتيجة: صورة PNG مفرّغة الخلفية (نص الجسم، أبيض وأسود أو ألوان). لو الصورة بخلفيتها هتظهر في إطار زجاج.</span>
+ <div class="card wiz">
+  <div class="prog"><div class="progTop"><span id="stepN">خطوة 1 من 4</span><span id="stepName">مين أنت؟</span></div><div class="bar"><i id="barF"></i></div></div>
+  <div class="dots" role="tablist">
+   <button type="button" data-go="1">١ أنت</button><button type="button" data-go="2">٢ شغلك</button><button type="button" data-go="3">٣ خبرتك</button><button type="button" data-go="4">٤ سجّل</button>
+  </div>
+
+  <section class="wstep" data-s="1">
+   <h2>مين أنت؟</h2>
+   <p class="sub">ابدأ باسمك وصورتك، والمعاينة هتتغير معاك على طول.</p>
+   <div class="photo">
+    <img id="thumb" src="demo.png" alt="">
+    <div style="display:grid;gap:8px">
+     <span class="btn ghost filebtn">📷 ارفع صورتك<input type="file" id="file" accept="image/*"></span>
+     <label class="tog small"><input type="checkbox" id="nophoto"> من غير صورة</label>
+    </div>
    </div>
-  </div>
-  <label class="tog"><input type="checkbox" id="nophoto"> من غير صورة</label>
- </div>
+   <p class="hint tip">💡 أحسن نتيجة: صورة PNG من غير خلفية. ولو مش عندك، أي صورة عادية تنفع، وهتظهر في إطار زجاج.</p>
+   <div class="row">
+    <div class="f"><label for="first">اسمك الأول</label><input type="text" id="first" maxlength="14" placeholder="Amr" autocomplete="given-name"></div>
+    <div class="f"><label for="last">اسم العيلة</label><input type="text" id="last" maxlength="14" placeholder="Shendy" autocomplete="family-name"></div>
+   </div>
+   <div class="f"><label for="title">شغلتك إيه؟ <span class="hint">بالإنجليزي</span></label><input type="text" id="title" maxlength="28" placeholder="Designer & Developer">
+    <div class="sugg" data-fill="title"><button type="button">Graphic Designer</button><button type="button">UI/UX Designer</button><button type="button">Designer &amp; Developer</button><button type="button">Motion Designer</button><button type="button">Web Developer</button><button type="button">Content Creator</button></div></div>
+  </section>
 
- <div class="card">
-  <h2>عنك</h2>
-  <div class="row">
-   <div class="f"><label for="first">الاسم الأول</label><input type="text" id="first" maxlength="14"></div>
-   <div class="f"><label for="last">اسم العيلة</label><input type="text" id="last" maxlength="14"></div>
-  </div>
-  <div class="f"><label for="title">المسمى <span class="hint">— بالإنجليزي</span></label><input type="text" id="title" maxlength="28"></div>
-  <div class="f"><label for="tagline">سطر صغير تحت اسمك في الآخر</label><input type="text" id="tagline" maxlength="34"></div>
- </div>
+  <section class="wstep" data-s="2" hidden>
+   <h2>بتعمل إيه؟</h2>
+   <p class="sub">اكتب وادوس Enter، أو اضغط على أي اقتراح يتضاف.</p>
+   <div class="f"><label>أدوارك <span class="hint">من 2 لـ 5</span></label>
+    <div class="tags" data-k="roles" data-max="5"><input type="text" placeholder="مثلاً: Brand Designer"></div>
+    <div class="sugg" data-add="roles"><button type="button">Graphic Designer</button><button type="button">Brand Designer</button><button type="button">UI/UX Designer</button><button type="button">Web Developer</button><button type="button">Motion Designer</button><button type="button">Video Editor</button></div></div>
+   <div class="f"><label>خدماتك <span class="hint">من 2 لـ 10</span></label>
+    <div class="tags" data-k="services" data-max="10"><input type="text" placeholder="مثلاً: Logo Design"></div>
+    <div class="sugg" data-add="services"><button type="button">Brand Identity</button><button type="button">Logo Design</button><button type="button">Social Media</button><button type="button">Web Design</button><button type="button">UI/UX Design</button><button type="button">Salla Stores</button><button type="button">Motion Graphics</button><button type="button">Print Design</button></div></div>
+   <details class="more"><summary>إضافات اختيارية</summary>
+    <div class="f"><label>البرامج اللي بتستخدمها <span class="hint">لحد 6</span></label>
+     <div class="tags" data-k="tools" data-max="6"><input type="text" placeholder="مثلاً: Photoshop"></div>
+     <div class="sugg" data-add="tools"><button type="button">Photoshop</button><button type="button">Illustrator</button><button type="button">After Effects</button><button type="button">Premiere</button><button type="button">Figma</button><button type="button">Canva</button></div></div>
+    <div class="row">
+     <div class="f"><label for="skillA">مهارة 1</label><input type="text" id="skillA" maxlength="10" placeholder="Design"></div>
+     <div class="f"><label for="skillB">مهارة 2</label><input type="text" id="skillB" maxlength="10" placeholder="Code"></div>
+    </div>
+   </details>
+  </section>
 
- <div class="card">
-  <h2>شغلك</h2>
-  <div class="f"><label for="roles">الأدوار <span class="hint">— كل دور في سطر، من 2 لـ 5</span></label><textarea id="roles"></textarea></div>
-  <div class="f"><label for="services">الخدمات <span class="hint">— كل خدمة في سطر، من 2 لـ 10</span></label><textarea id="services"></textarea></div>
-  <div class="row">
-   <div class="f"><label for="skillA">مهارة 1</label><input type="text" id="skillA" maxlength="10"></div>
-   <div class="f"><label for="skillB">مهارة 2</label><input type="text" id="skillB" maxlength="10"></div>
-  </div>
-  <div class="f"><label for="f_tools">البرامج <span class="hint">— افصل بفاصلة، لحد 6</span></label><input type="text" id="f_tools"></div>
- </div>
+  <section class="wstep" data-s="3" hidden>
+   <h2>خبرتك وفين بتشتغل</h2>
+   <div class="f"><label>سنين الخبرة</label>
+    <div class="stepper"><button type="button" id="yMinus" aria-label="أقل">−</button><input type="number" id="years" min="1" max="40" placeholder="5" inputmode="numeric"><button type="button" id="yPlus" aria-label="أكتر">+</button><span class="hint">سنة</span></div></div>
+   <div class="row">
+    <div class="f"><label for="location">بلدك</label><input type="text" id="location" maxlength="16" placeholder="Egypt"></div>
+    <div class="f"><label for="serving">بتخدم مين؟</label><input type="text" id="serving" maxlength="18" placeholder="the Gulf"></div>
+   </div>
+   <div class="f"><label>الدول اللي اشتغلت فيها <span class="hint">اختار لحد 8</span></label><div class="chips" id="countries"></div></div>
+   <details class="more"><summary>إضافات اختيارية</summary>
+    <div class="row">
+     <div class="f"><label for="f_status">حالتك</label><input type="text" id="f_status" maxlength="14" placeholder="Freelance"></div>
+     <div class="f"><label for="specialty">تخصص مميز</label><input type="text" id="specialty" maxlength="28" placeholder="Salla · Zid"></div>
+    </div>
+    <div class="f"><label for="region">جملة الدول <span class="hint">بتتكتب لوحدها لو سبتها فاضية</span></label><input type="text" id="region" maxlength="26" placeholder="the Gulf & Egypt"></div>
+    <div class="f"><label for="clients">عملاؤك <span class="hint">كل عميل في سطر: الاسم | المجال</span></label><textarea id="clients" placeholder="Keeta | Delivery"></textarea></div>
+   </details>
+  </section>
 
- <div class="card">
-  <h2>خبرتك ومكانك</h2>
-  <div class="row">
-   <div class="f"><label for="years">سنين الخبرة</label><input type="number" id="years" min="1" max="40"></div>
-   <div class="f"><label for="f_status">حالتك</label><input type="text" id="f_status" maxlength="14"></div>
-   <div class="f"><label for="location">بلدك</label><input type="text" id="location" maxlength="16"></div>
-   <div class="f"><label for="serving">بتخدم مين</label><input type="text" id="serving" maxlength="18"></div>
-  </div>
-  <div class="f"><label for="specialty">تخصص مميز <span class="hint">— اختياري، يظهر كبادج</span></label><input type="text" id="specialty" maxlength="28"></div>
- </div>
+  <section class="wstep" data-s="4" hidden>
+   <h2>اللمسة الأخيرة، وسجّل</h2>
+   <div class="f"><label>اختار لونك</label><div class="sw" id="swatches"></div></div>
+   <div class="f"><label for="link">موقعك أو حسابك <span class="hint">بيظهر في آخر الفيديو</span></label><input type="text" id="link" maxlength="34" placeholder="@yourname"></div>
+   <details class="more"><summary>إضافات اختيارية</summary>
+    <div class="f"><label for="tagline">سطر صغير تحت اسمك في الآخر</label><input type="text" id="tagline" maxlength="34" placeholder="Brand · Web · UI/UX Design"></div>
+    <label class="tog small"><input type="checkbox" id="safe" checked> مساحة آمنة لريلز وتيك توك</label>
+   </details>
+   <div class="recbox">
+    <ol>
+     <li>شغّل تسجيل الشاشة من موبايلك.</li>
+     <li>اضغط الزرار ده، وسيب الفيديو يخلص (28 ثانية).</li>
+     <li>اقطع البداية والنهاية، وضيف مزيكا وانشر.</li>
+    </ol>
+    <button class="btn acc big" id="rec2">● سجّل الفيديو دلوقتي</button>
+   </div>
+  </section>
 
- <div class="card">
-  <h2>الدول اللي بتشتغل فيها <span class="hint">— لحد 8</span></h2>
-  <div class="chips" id="countries"></div>
-  <div class="f" style="margin-top:12px"><label for="region">العنوان تحت «Working across»</label><input type="text" id="region" maxlength="26"></div>
+  <div class="wnav"><button class="btn ghost" id="prevB">→ رجوع</button><button class="btn" id="nextB">التالي ←</button></div>
  </div>
-
- <div class="card">
-  <h2>عملاؤك <span class="hint">— اختياري، كل عميل في سطر: الاسم | المجال</span></h2>
-  <textarea id="clients"></textarea>
- </div>
-
- <div class="card">
-  <h2>الشكل والنهاية</h2>
-  <div class="f"><label for="link">موقعك أو حسابك</label><input type="text" id="link" maxlength="34"></div>
-  <div class="f"><label>اللون</label><div class="sw" id="swatches"></div></div>
-  <label class="tog"><input type="checkbox" id="safe" checked> مساحة آمنة لريلز وتيك توك (الكلام يبعد عن الكابشن والزراير)</label>
- </div>
-
- <div class="card">
-  <details>
-   <summary>إزاي أسجّل الفيديو؟</summary>
-   <ol>
-    <li>آيفون: افتح Control Center واضغط زر تسجيل الشاشة. أندرويد: من الإشعارات اختار Screen recorder.</li>
-    <li>ارجع للصفحة واضغط «سجّل الفيديو». فيه عدّ تنازلي 3 ثواني، وبعدها الفيديو 28 ثانية.</li>
-    <li>وقف التسجيل، وقص أول وآخر جزء من الاستوديو.</li>
-    <li>ارفعه ريلز أو تيك توك وضيف المزيكا من مكتبة التطبيق.</li>
-   </ol>
-  </details>
-  <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost" id="reset">رجّع المثال</button></div>
- </div>
+ <p class="resetL"><button type="button" class="linkb" id="reset">ابدأ من الأول</button></p>
 </main>
 </div>
 </div>
@@ -750,7 +794,7 @@ function render(tn){TN=tn;const t=mapT(tn);
       document.querySelectorAll('#ticks .tk').forEach((e,i)=>{e.setAttribute('opacity',cl(p(t,22.0+i*.03,22.15+i*.03))*.35)});
       const hk=back(p(t,22.65,23.0),2.5);$('hyP').style.display='inline-block';$('hyP').style.transform=`scale(${hk}) rotate(${(1-cl(hk))*180}deg)`;
       $('hy1').style.opacity=cl(p(t,22.5,22.65));$('hy2').style.opacity=cl(p(t,22.8,22.95));$('hy2').style.transform=`translateX(${(1-eo5(p(t,22.8,23.2)))*20}px)`;
-      for(let i=0;i<5;i++){const k=back(p(t,23.1+i*.1,23.45+i*.1),2.2);$('tl'+i).style.transform=`scale(${k})`;$('tl'+i).style.opacity=cl(p(t,23.1+i*.1,23.16+i*.1));}
+      for(let i=0;i<5;i++){if(!$('tl'+i))continue;const k=back(p(t,23.1+i*.1,23.45+i*.1),2.2);$('tl'+i).style.transform=`scale(${k})`;$('tl'+i).style.opacity=cl(p(t,23.1+i*.1,23.16+i*.1));}
       const jk=eio(p(t,23.65,25.1));$('jBar').style.width=(jk*100)+'%';$('jHead').style.left=(jk*100)+'%';$('jHead').style.opacity=cl(p(t,23.6,23.7));
       $('jYear').textContent=(C.y0+Math.round(jk*C.years))+(jk>.99?' · now':'');
       document.querySelectorAll('#jTicks .jt').forEach((e,i)=>{e.style.opacity=jk>=i/9-.001?.75:.2});
@@ -832,12 +876,13 @@ function render(tn){TN=tn;const t=mapT(tn);
 </script>
 <script>
 {
-const DEF={first:'Amr',last:'Shendy',title:'Designer & Developer',tagline:'Brand · Web · UI/UX Design',
+const EX={first:'Amr',last:'Shendy',title:'Designer & Developer',tagline:'Brand · Web · UI/UX Design',
  roles:'Creative Designer\nBrand Designer\nWeb Developer\nUI/UX Designer\nMotion Designer',
  services:'Brand Identity\nLogo Design\nLogo Motion\nWeb Design\nUI/UX Design\nSalla Stores\nZid Stores\nE‑commerce\nSocial Media\nPrint Design',
- skillA:'Design',skillB:'Code',tools:'Photoshop, Illustrator, After Effects, Premiere, Figma',years:9,status:'Freelance',location:'Egypt',serving:'the Gulf',
+ skillA:'Design',skillB:'Code',tools:'Photoshop\nIllustrator\nAfter Effects\nPremiere\nFigma',years:9,status:'Freelance',location:'Egypt',serving:'the Gulf',
  specialty:'Salla · Zid',countries:['EG','SA','KW','BH','AE','OM'],region:'the Gulf & Egypt',
- clients:'Keeta | Delivery\nMakeMyTrip | Travel\nBolymorph | Brand\nHamtaro | Pet supplies\nAFAQ | Real estate',link:'amr.shendystudio.com',color:'#ff7a1a',safe:true,nophoto:false};
+ clients:'Keeta | Delivery\nMakeMyTrip | Travel\nBolymorph | Brand\nHamtaro | Pet supplies\nAFAQ | Real estate',link:'amr.shendystudio.com'};
+const DEF={first:'',last:'',title:'',tagline:'',roles:'',services:'',skillA:'',skillB:'',tools:'',years:'',status:'',location:'',serving:'',specialty:'',countries:[],region:'',clients:'',link:'',color:'#ff7a1a',safe:true,nophoto:false,step:1};
 const CO={EG:['Egypt',31.2,30],SA:['Saudi Arabia',46.7,24.7],AE:['UAE',55.3,25.2],KW:['Kuwait',48,29.4],BH:['Bahrain',50.6,26.2],OM:['Oman',58.4,23.6],QA:['Qatar',51.5,25.3],
  JO:['Jordan',35.9,31.9],LB:['Lebanon',35.5,33.9],PS:['Palestine',35.2,31.9],SY:['Syria',36.3,33.5],IQ:['Iraq',44.4,33.3],YE:['Yemen',44.2,15.4],SD:['Sudan',32.5,15.6],
  LY:['Libya',13.2,32.9],TN:['Tunisia',10.2,36.8],DZ:['Algeria',3,36.7],MA:['Morocco',-6.8,34],TR:['Türkiye',32.9,39.9],GB:['UK',-0.1,51.5],DE:['Germany',13.4,52.5],FR:['France',2.35,48.9],US:['USA',-77,38.9],CA:['Canada',-75.7,45.4]};
@@ -847,23 +892,27 @@ const clientsFE=(c,i)=>{const r=document.createElement('div');r.className='abs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const g=id=>document.getElementById(id);
-let S=Object.assign({},DEF), photoURL='demo.png', hasAlpha=true;
-try{const sv=JSON.parse(localStorage.getItem('lgIntro')||'null');if(sv)S=Object.assign({},DEF,sv);}catch(e){}
-try{const ph=localStorage.getItem('lgIntroPhoto');if(ph){photoURL=ph;hasAlpha=localStorage.getItem('lgIntroAlpha')!=='0';}}catch(e){}
-
+let S=JSON.parse(JSON.stringify(DEF)), userPhoto=null, hasAlpha=true;
+try{const sv=JSON.parse(localStorage.getItem('lgIntro2')||'null');if(sv)S=Object.assign(JSON.parse(JSON.stringify(DEF)),sv);}catch(e){}
+try{const ph=localStorage.getItem('lgIntro2Photo');if(ph){userPhoto=ph;hasAlpha=localStorage.getItem('lgIntro2Alpha')!=='0';}}catch(e){}
+const isDemo=()=>!S.first.trim()&&!S.last.trim()&&!userPhoto;
 function hueOf(hex){const r=parseInt(hex.slice(1,3),16)/255,gg=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),d=mx-mn;if(!d)return 0;let h=mx==r?((gg-b)/d)%6:mx==gg?(b-r)/d+2:(r-gg)/d+4;h*=60;return h<0?h+360:h;}
 const chip=(t,o)=>`<span class="ec" style="height:26px;border-radius:13px;padding:0 11px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;white-space:nowrap;background:${o?'#ff7a1a':'var(--inv)'};color:${o?'#fff':'var(--fg)'};box-shadow:inset 0 0 0 1px var(--line)">${t}</span>`;
 const pc=(t,o)=>`<span class="pc" style="height:24px;border-radius:12px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;white-space:nowrap;background:${o?'#ff7a1a':'var(--inv)'};color:${o?'#fff':'var(--fg)'};box-shadow:inset 0 0 0 1px var(--line)">${t}</span>`;
 
 function cfg(){
-  const rl=lines(S.roles).slice(0,5),sv=lines(S.services).slice(0,10);
-  while(rl.length<2)rl.push(['Designer','Creator'][rl.length]);while(sv.length<2)sv.push(['Branding','Design'][sv.length]);
-  const years=Math.max(1,Math.min(40,parseInt(S.years)||1));
-  const cl=lines(S.clients).slice(0,5).map(x=>{const [a,b]=x.split('|');return [(a||'').trim(),(b||'').trim()]});
-  return {first:S.first.trim()||'Your',last:S.last.trim()||'Name',title:S.title.trim()||'Designer',tagline:S.tagline.trim(),roles:rl,services:sv,years,
-    tools:String(S.tools).split(',').map(x=>x.trim()).filter(Boolean).slice(0,6),skillA:S.skillA||'Design',skillB:S.skillB||'Code',status:S.status.trim(),
-    location:S.location.trim(),serving:S.serving.trim(),specialty:S.specialty.trim(),countries:(S.countries||[]).slice(0,8),region:S.region.trim()||'the world',
-    clients:cl,link:S.link.trim(),y0:new Date().getFullYear()-years};
+  const D=isDemo();const V=k=>String(S[k]||'').trim()||(D?String(EX[k]):'');
+  const rl=lines(V('roles')).slice(0,5),sv=lines(V('services')).slice(0,10);
+  const fbR=['Designer','Creator','Developer'],fbS=['Branding','Design','Social Media'];
+  while(rl.length<2)rl.push(fbR.find(x=>!rl.includes(x)));while(sv.length<2)sv.push(fbS.find(x=>!sv.includes(x)));
+  const years=Math.max(1,Math.min(40,parseInt(S.years)||(D?EX.years:3)));
+  const cl=lines(V('clients')).slice(0,5).map(x=>{const [a,b]=x.split('|');return [(a||'').trim(),(b||'').trim()]}).filter(x=>x[0]);
+  const cs=(S.countries&&S.countries.length?S.countries:(D?EX.countries:[])).slice(0,8);
+  let region=V('region');if(!region){const nm=cs.map(k=>CO[k][0]);region=nm.length?(nm.length<=2?nm.join(' & '):nm.slice(0,2).join(', ')+' & more'):'the world';}
+  let tools=lines(V('tools')).slice(0,6);if(!tools.length)tools=['Photoshop','Illustrator','Figma'];
+  return {first:V('first')||'Your',last:V('last')||'Name',title:V('title')||'Designer',tagline:V('tagline')||lines(V('services')).slice(0,3).join(' · '),roles:rl,services:sv,years,
+    tools,skillA:V('skillA')||'Design',skillB:V('skillB')||'Code',status:V('status'),location:V('location'),serving:V('serving'),specialty:V('specialty'),
+    countries:cs,region,clients:cl,link:V('link'),y0:new Date().getFullYear()-years};
 }
 function buildAll(){
   const c=cfg();C=c;
@@ -917,42 +966,69 @@ function buildAll(){
 }
 function cl01(x){return Math.max(.08,Math.min(.92,x))}
 function applyPhoto(){
-  const off=S.nophoto;['sil','real','scan','silGlow'].forEach(id=>$(id).style.visibility=off?'hidden':'visible');
+  const D=isDemo();const src=userPhoto||(D?'demo.png':null);const alpha=userPhoto?hasAlpha:true;const off=S.nophoto||!src;
+  ['sil','real','scan','silGlow'].forEach(id=>$(id).style.visibility=off?'hidden':'visible');
   const sil=$('sil'),re=$('real');
-  if(sil.getAttribute('src')!==photoURL){sil.src=photoURL;re.src=photoURL;}
-  const im=new Image();im.onload=()=>{
-    const a=im.naturalHeight/im.naturalWidth;
-    [sil,re].forEach(e=>{if(hasAlpha){const w=Math.min(400,520/a);Object.assign(e.style,{width:w+'px',height:(w*a)+'px',marginLeft:(-w/2)+'px',bottom:'0px',borderRadius:'0',objectFit:'contain',boxShadow:'none'});}
+  if(src&&sil.getAttribute('src')!==src){sil.src=src;re.src=src;}
+  if(src){const im=new Image();im.onload=()=>{const a=im.naturalHeight/im.naturalWidth;
+    [sil,re].forEach(e=>{if(alpha){const w=Math.min(400,520/a);Object.assign(e.style,{width:w+'px',height:(w*a)+'px',marginLeft:(-w/2)+'px',bottom:'0px',borderRadius:'0',objectFit:'contain',boxShadow:'none'});}
       else{Object.assign(e.style,{width:'300px',height:'380px',marginLeft:'-150px',bottom:'120px',borderRadius:'40px',objectFit:'cover',objectPosition:'50% 20%',boxShadow:'0 20px 50px rgba(0,0,0,.18)'});}});
-    PB=hasAlpha?0:120;
-  };im.src=photoURL;
+    PB=alpha?0:120;};im.src=src;}
   const av=$('av');
-  if(off){av.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0b0c"/><text x="50" y="64" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="44" fill="#fff">${esc((C.first[0]||'')+(C.last[0]||''))}</text></svg>`);}
-  else{av.src=photoURL;}
-  Object.assign(av.style,{objectFit:'cover',objectPosition:'50% 10%',background:'#fff'});
-  g('thumb').src=off?av.src:photoURL;
+  const ini='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0b0c"/><text x="50" y="64" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="40" fill="#fff">${esc((C.first[0]||'')+(C.last[0]||''))}</text></svg>`);
+  av.src=off?ini:src;Object.assign(av.style,{objectFit:'cover',objectPosition:'50% 10%',background:'#fff'});
+  g('thumb').src=off?ini:src;
+  g('demoTag').style.display=D?'block':'none';
 }
 // ---------- form wiring
-const fid=k=>g(k==='tools'||k==='status'?'f_'+k:k);
-const ids=['first','last','title','tagline','roles','services','skillA','skillB','tools','years','status','location','serving','specialty','region','clients','link'];
-function fill(){ids.forEach(k=>fid(k).value=S[k]);g('safe').checked=!!S.safe;g('nophoto').checked=!!S.nophoto;drawCountries();drawSw();}
-function save(){try{localStorage.setItem('lgIntro',JSON.stringify(S));}catch(e){}}
-let tmr=null;function changed(){clearTimeout(tmr);tmr=setTimeout(()=>{buildAll();save();},250);}
+const fid=k=>g(k==='status'?'f_status':k);
+const ids=['first','last','title','tagline','skillA','skillB','years','status','location','serving','specialty','region','clients','link'];
+const TAGK=['roles','services','tools'];
+function save(){try{localStorage.setItem('lgIntro2',JSON.stringify(S));}catch(e){}}
+let tmr=null;function changed(){clearTimeout(tmr);tmr=setTimeout(()=>{buildAll();save();markSugg();},200);}
 ids.forEach(k=>fid(k).addEventListener('input',e=>{S[k]=e.target.value;changed();}));
 g('safe').addEventListener('change',e=>{S.safe=e.target.checked;changed();});
 g('nophoto').addEventListener('change',e=>{S.nophoto=e.target.checked;changed();});
+function drawTags(k){const box=document.querySelector(`.tags[data-k="${k}"]`);const inp=box.querySelector('input');box.querySelectorAll('.tg').forEach(x=>x.remove());
+  lines(S[k]).forEach((v,i)=>{const s=document.createElement('span');s.className='tg';s.textContent=v;const b=document.createElement('button');b.type='button';b.textContent='✕';b.setAttribute('aria-label','حذف '+v);
+    b.addEventListener('click',()=>{const a=lines(S[k]);a.splice(i,1);S[k]=a.join('\n');drawTags(k);changed();});s.appendChild(b);box.insertBefore(s,inp);});}
+function flash(el){try{el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:240});}catch(e){}}
+function addTag(k,v){v=String(v).trim().replace(/,$/,'');if(!v)return false;const box=document.querySelector(`.tags[data-k="${k}"]`);const a=lines(S[k]);
+  if(a.includes(v))return false;if(a.length>=+box.dataset.max){flash(box);return false;}a.push(v);S[k]=a.join('\n');drawTags(k);changed();return true;}
+TAGK.forEach(k=>{const box=document.querySelector(`.tags[data-k="${k}"]`);const inp=box.querySelector('input');
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();if(addTag(k,inp.value))inp.value='';}
+    else if(e.key==='Backspace'&&!inp.value){const a=lines(S[k]);a.pop();S[k]=a.join('\n');drawTags(k);changed();}});
+  inp.addEventListener('blur',()=>{if(addTag(k,inp.value))inp.value='';});
+  box.addEventListener('click',e=>{if(e.target===box)inp.focus();});});
+document.querySelectorAll('.sugg[data-add]').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)addTag(sg.dataset.add,b.textContent);}));
+document.querySelectorAll('.sugg[data-fill]').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=sg.dataset.fill;S[k]=b.textContent;fid(k).value=S[k];changed();}));
+function markSugg(){document.querySelectorAll('.sugg[data-add]').forEach(sg=>{const a=lines(S[sg.dataset.add]);sg.querySelectorAll('button').forEach(b=>b.classList.toggle('used',a.includes(b.textContent)));});}
+function setYears(n){n=Math.max(1,Math.min(40,n));S.years=String(n);g('years').value=n;changed();}
+g('yMinus').addEventListener('click',()=>setYears((parseInt(S.years)||4)-1));g('yPlus').addEventListener('click',()=>setYears((parseInt(S.years)||2)+1));
 function drawCountries(){g('countries').innerHTML=Object.keys(CO).map(k=>`<button type="button" data-k="${k}" aria-pressed="${S.countries.includes(k)}">${CO[k][0]}</button>`).join('');}
 g('countries').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const i=S.countries.indexOf(k);
-  if(i>=0)S.countries.splice(i,1);else if(S.countries.length<8)S.countries.push(k);drawCountries();changed();});
+  if(i>=0)S.countries.splice(i,1);else if(S.countries.length<8)S.countries.push(k);else flash(g('countries'));drawCountries();changed();});
 function drawSw(){g('swatches').innerHTML=SW.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${S.color===c}"></button>`).join('');}
 g('swatches').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.color=b.dataset.c;drawSw();changed();});
 g('file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();
   rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1100/im.naturalHeight);const cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);
     const cx=cv.getContext('2d');cx.drawImage(im,0,0,cv.width,cv.height);let tr=0,n=0;const d=cx.getImageData(0,0,cv.width,cv.height).data;for(let i=3;i<d.length;i+=4*97){n++;if(d[i]<20)tr++;}
-    hasAlpha=tr/n>.04;photoURL=cv.toDataURL(hasAlpha?'image/png':'image/jpeg',.9);S.nophoto=false;g('nophoto').checked=false;
-    try{localStorage.setItem('lgIntroPhoto',photoURL);localStorage.setItem('lgIntroAlpha',hasAlpha?'1':'0');}catch(err){}
+    hasAlpha=tr/n>.04;userPhoto=cv.toDataURL(hasAlpha?'image/png':'image/jpeg',.9);S.nophoto=false;g('nophoto').checked=false;
+    try{localStorage.setItem('lgIntro2Photo',userPhoto);localStorage.setItem('lgIntro2Alpha',hasAlpha?'1':'0');}catch(err){}
     buildAll();save();};im.src=rd.result;};rd.readAsDataURL(f);});
-g('reset').addEventListener('click',()=>{S=Object.assign({},DEF,{countries:DEF.countries.slice()});photoURL='demo.png';hasAlpha=true;try{localStorage.removeItem('lgIntro');localStorage.removeItem('lgIntroPhoto');}catch(e){}fill();buildAll();});
+const NAMES=['مين أنت؟','بتعمل إيه؟','خبرتك وفين بتشتغل','اللمسة الأخيرة، وسجّل'];
+const JUMP=[3.3,6.6,20.2,24.2];
+function go(n,jump){n=Math.max(1,Math.min(4,n));S.step=n;save();
+  document.querySelectorAll('.wstep').forEach(s=>s.hidden=+s.dataset.s!==n);
+  g('stepN').textContent=`خطوة ${n} من 4`;g('stepName').textContent=NAMES[n-1];g('barF').style.width=(n*25)+'%';
+  document.querySelectorAll('.dots button').forEach(b=>{const k=+b.dataset.go;if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.classList.toggle('done',k<n);});
+  g('prevB').style.visibility=n>1?'visible':'hidden';g('nextB').style.display=n<4?'':'none';
+  if(jump){tCur=JUMP[n-1];t0=performance.now()-tCur*1000;}
+  if(jump&&innerWidth<900)document.querySelector('.wiz').scrollIntoView({behavior:'smooth',block:'start'});}
+g('nextB').addEventListener('click',()=>go(S.step+1,true));g('prevB').addEventListener('click',()=>go(S.step-1,true));
+document.querySelector('.dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.go,true);});
+function fill(){ids.forEach(k=>fid(k).value=S[k]||'');TAGK.forEach(drawTags);g('safe').checked=!!S.safe;g('nophoto').checked=!!S.nophoto;drawCountries();drawSw();markSugg();}
+g('reset').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(DEF));userPhoto=null;hasAlpha=true;try{localStorage.removeItem('lgIntro2');localStorage.removeItem('lgIntro2Photo');}catch(e){}fill();buildAll();go(1,true);});
 
 // ---------- player
 const phone=g('phone'),stage=g('stage'),viewer=g('viewer');
@@ -972,12 +1048,14 @@ g('scrub').addEventListener('input',e=>{tCur=+e.target.value;playing=false;g('pp
 function startRec(){viewer.classList.add('full');fit();g('endbar').classList.remove('on');g('closeX').classList.remove('on');g('count').classList.add('on');g('count').textContent='3';mode='count';t0=performance.now();}
 g('rec').addEventListener('click',()=>{try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}catch(e){}startRec();});
 g('again').addEventListener('click',startRec);
+g('rec2').addEventListener('click',()=>g('rec').click());
 function exitRec(){viewer.classList.remove('full');mode='preview';playing=true;t0=performance.now();g('endbar').classList.remove('on');g('closeX').classList.remove('on');g('count').classList.remove('on');try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}fit();}
 g('back').addEventListener('click',exitRec);g('closeX').addEventListener('click',exitRec);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mode!=='preview')exitRec();});
 window.renderAt=t=>{mode='frozen';render(t);};
-fill();buildAll();fit();requestAnimationFrame(tick);
+fill();buildAll();go(S.step||1,false);fit();requestAnimationFrame(tick);
 }
 </script>
+
 </body>
 </html>
