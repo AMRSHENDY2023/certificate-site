@@ -71,7 +71,15 @@ async function exportMP4(render,onProgress,isCancelled,opts){opts=opts||{};
   if(!cfg)throw new Error('NO_CODEC');
   const cv=document.createElement('canvas');cv.width=OW;cv.height=OH;
   const ctx=cv.getContext('2d');
-  const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:OW,height:OH,frameRate:FPS},fastStart:'in-memory'});
+  // music: pre-encoded AAC frames (music.bin + music.json), muxed as-is, no audio encoder needed
+  let MUS=null;
+  if(!opts.noMusic){try{const [j,bin]=await Promise.all([fetch('music.json').then(r=>r.json()),fetch('music.bin').then(r=>r.arrayBuffer())]);MUS={j,bin:new Uint8Array(bin)};}catch(e){MUS=null;}}
+  const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:OW,height:OH,frameRate:FPS},
+    ...(MUS?{audio:{codec:'aac',numberOfChannels:MUS.j.ch,sampleRate:MUS.j.sr}}:{}),fastStart:'in-memory'});
+  if(MUS){const asc=new Uint8Array(MUS.j.asc.match(/../g).map(h=>parseInt(h,16)));
+    const fd=1024*1e6/MUS.j.sr;let off=0;
+    MUS.j.sizes.forEach((sz,k)=>{const t=k*fd;if(t>=DUR*1e6)return;
+      muxer.addAudioChunkRaw(MUS.bin.subarray(off,off+sz),'key',Math.round(t),Math.round(fd),k===0?{decoderConfig:{codec:'mp4a.40.2',sampleRate:MUS.j.sr,numberOfChannels:MUS.j.ch,description:asc}}:undefined);off+=sz;});}
   let encErr=null;
   const enc=new VideoEncoder({output:(chunk,meta)=>muxer.addVideoChunk(chunk,meta),error:e=>{encErr=e;}});
   enc.configure(cfg);
@@ -121,10 +129,10 @@ function ui(o){ // o: {render, resume, fallback, filename}
     const url=URL.createObjectURL(blob);const name=o.filename||'intro-video.mp4';
     const file=new File([blob],name,{type:'video/mp4'});
     const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
-    C.innerHTML=`<h3>فيديوك جاهز ✨</h3><video src="${url}" autoplay muted loop playsinline></video>
+    C.innerHTML=`<h3>فيديوك جاهز ✨</h3><video src="${url}" autoplay muted loop playsinline controls></video>
       ${canShare?'<button class="pri" id="xpoS">احفظه في الصور / شاركه</button>':''}
       <a class="b ${canShare?'sec':'pri'}" id="xpoD" href="${url}" download="${name}">تحميل الفيديو (MP4)</a>
-      <p style="margin:12px 0 0;font-size:13px">ضيف المزيكا من مكتبة إنستجرام أو تيك توك وقت الرفع 🎵</p>
+      
       <button class="sec" id="xpoX">رجوع</button>`;
     if(canShare)C.querySelector('#xpoS').onclick=()=>navigator.share({files:[file]}).catch(()=>{});
     C.querySelector('#xpoX').onclick=()=>{URL.revokeObjectURL(url);close();};
