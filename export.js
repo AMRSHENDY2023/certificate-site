@@ -124,7 +124,7 @@ function ui(o){ // o: {render, resume, fallback, filename}
   C.querySelector('#xpoX').onclick=()=>{cancelled=true;};
   let wl=null;try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{});}catch(e){}
   const fmt=s=>s==null?'بيحسب الوقت…':(s<60?`فاضل ${Math.ceil(s)} ثانية`:`فاضل ${Math.ceil(s/60)} دقيقة تقريباً`);
-  exportMP4(o.render,(p,eta)=>{const b=C.querySelector('#xpoB');if(!b)return;b.style.width=(p*100).toFixed(1)+'%';C.querySelector('#xpoP').textContent=Math.floor(p*100)+'%';C.querySelector('#xpoE').textContent=p>=1?'خلاص!':fmt(eta);},()=>cancelled)
+  exportMP4(o.render,(p,eta)=>{const b=C.querySelector('#xpoB');if(!b)return;b.style.width=(p*100).toFixed(1)+'%';C.querySelector('#xpoP').textContent=Math.floor(p*100)+'%';C.querySelector('#xpoE').textContent=p>=1?'خلاص!':fmt(eta);},()=>cancelled,{noMusic:!!o.noMusic})
   .then(blob=>{try{wl&&wl.release();}catch(e){}
     const url=URL.createObjectURL(blob);const name=o.filename||'intro-video.mp4';
     const file=new File([blob],name,{type:'video/mp4'});
