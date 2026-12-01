@@ -53,7 +53,7 @@ async function pickConfig(){
 /* main: onProgress(p 0..1, etaSec) ; returns Blob */
 async function exportMP4(render,onProgress,isCancelled,opts){opts=opts||{};
   if(!supported())throw new Error('NO_WEBCODECS');
-  await loadScript('mux.js');
+  await loadScript('mux.js?v=1796136775');
   await prepCSS();
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   const stage=document.getElementById('stage');
@@ -73,7 +73,7 @@ async function exportMP4(render,onProgress,isCancelled,opts){opts=opts||{};
   const ctx=cv.getContext('2d');
   // music: pre-encoded AAC frames (music.bin + music.json), muxed as-is, no audio encoder needed
   let MUS=null;
-  if(!opts.noMusic){try{const [j,bin]=await Promise.all([fetch('music.json').then(r=>r.json()),fetch('music.bin').then(r=>r.arrayBuffer())]);MUS={j,bin:new Uint8Array(bin)};}catch(e){MUS=null;}}
+  if(!opts.noMusic){try{const [j,bin]=await Promise.all([fetch('music.json?v=1796136775').then(r=>r.json()),fetch('music.bin?v=1796136775').then(r=>r.arrayBuffer())]);MUS={j,bin:new Uint8Array(bin)};}catch(e){MUS=null;}}
   const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:OW,height:OH,frameRate:FPS},
     ...(MUS?{audio:{codec:'aac',numberOfChannels:MUS.j.ch,sampleRate:MUS.j.sr}}:{}),fastStart:'in-memory'});
   if(MUS){const asc=new Uint8Array(MUS.j.asc.match(/../g).map(h=>parseInt(h,16)));
